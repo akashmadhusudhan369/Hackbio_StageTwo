@@ -1,49 +1,37 @@
 ```markdown
-# Single-Cell RNA Sequencing Data Analysis: Bone Marrow Immunophenotyping
+# Single-Cell RNA-seq Data Analysis of Bone Marrow
 
-This notebook demonstrates a comprehensive analysis workflow for single-cell RNA sequencing (scRNA-seq) data, focusing on immunophenotyping of a bone marrow sample from patients. The analysis covers data loading, quality control, normalization, dimensionality reduction, clustering, and cell type annotation using external marker gene databases.
+## Introduction and Methodology
 
-# What Was Done:
+This notebook performs a comprehensive single-cell RNA-seq data analysis on bone marrow samples. The process involves:
 
-1.  Installation of Libraries : Essential bioinformatics and data science libraries such as `scanpy`, `anndata`, `igraph`, `celltypist`, `decoupler`, and `fa2-modified` were installed.
-2.  Data Loading : A bone marrow scRNA-seq dataset (`bone_marrow.h5ad`) was loaded into an `AnnData` object.
-3.  Quality Control (QC):
-    *   Mitochondrial (MT), ribosomal (RIBO), and hemoglobin (HB) genes were identified.
-    *   QC metrics (number of genes, total counts, percentage of MT/RIBO/HB counts) were calculated.
-    *   Cells with very low gene counts (min_genes < 1000) and genes expressed in too few cells (min_cells < 1000) were filtered out.
-    *   Cells with high ribosomal contamination (pct_counts_RIBO > 10) were removed.
-    *   Doublets were detected using Scrublet.
-4.  Normalization and Feature Selection :
-    *   Data was normalized to median total counts and log-transformed.
-    *   Highly variable genes (top 1000) were identified for downstream analysis.
-5.  Dimensionality Reduction :
-    *   Principal Component Analysis (PCA) was performed.
-    *   Uniform Manifold Approximation and Projection (UMAP) was used for visualization.
-6.  Clustering : The Leiden algorithm was applied at various resolutions (`0.02`, `0.5`, `2`) to identify distinct cell clusters.
-7.  Cell Type Annotation :
-    *   The `decoupler` library was used with the PanglaoDB human marker gene database to infer cell types based on gene expression.
-    *   Clusters were annotated by ranking cell type scores and mapping the most enriched cell type to each cluster.
+1.  **Data Loading**: An h5ad file (`bone_marrow.h5ad`) is loaded into an AnnData object.
+2.  **Quality Control (QC)**: Cells and genes are filtered based on expression counts, mitochondrial, ribosomal, and hemoglobin content. Doublets are detected using Scrublet.
+3.  **Normalization**: Raw counts are normalized and `log1p` transformed.
+4.  **Highly Variable Genes**: Top 1000 highly variable genes are identified.
+5.  **Dimensionality Reduction**: Principal Component Analysis (PCA) and Uniform Manifold Approximation and Projection (UMAP) are used to reduce data dimensions for visualization.
+6.  **Clustering**: Leiden clustering is applied to group cells into distinct populations.
+7.  **Cell Type Annotation**: `decoupler` is used with PanglaoDB markers to infer and assign cell type labels to clusters.
 
-# What Was Found:
+## Key Findings and Interpretations
 
-*   Identified Cell Types : The primary cell types identified in the dataset were **T cells**, **Dendritic cells**, and **Plasma cells**.
-*   Cell Type Frequencies : The relative frequencies were approximately:
-     *   T cells: 62.37%
-     *   Dendritic cells: 24.81%
-     *   Plasma cells: 12.80%
-*   Tissue Source Consistency : The cellular composition (high T cells, high dendritic cells, and absence of typical bone marrow precursors) suggests the sample is **not a representative healthy whole bone marrow sample**. It is more consistent with an immune-enriched compartment or peripheral blood mononuclear cells (PBMCs).
-*   Patient Health Status : Based on the elevated proportions of T cells, dendritic cells, and plasma cells, the patient is likely **infected or experiencing an active inflammatory immune response**, rather than being healthy.
+### Identified Cell Types
+Neutrophils, B cells naive, T cells, Plasma cells, Gamma delta T cells, Dendritic cells, and Platelets.
 
-# How to Run This Notebook:
+### Assessment of Tissue Source
+The dataset's cellular composition does not fully align with a typical healthy bone marrow sample. High proportions of T cells, Gamma delta T cells, Plasma cells, and Dendritic cells, coupled with the absence of key hematopoietic progenitor populations, suggest the sample is likely an immune-enriched compartment, a peripheral blood mononuclear cell (PBMC) sample, or reflects an active immune response.
 
-1.  Open in Google Colab : Upload or open this `.ipynb` file in Google Colab.
-2.  Run All Cells : Go to `Runtime > Run all` to execute all the code cells sequentially. The notebook will perform all installations, data processing, and analysis steps.
-3.  Review Outputs : Examine the generated plots and printed information in the output cells to follow the analysis and understand the findings.
+### Patient Health Status
+The patient is likely infected or experiencing a strong inflammatory response. The high abundance of active immune cells, including T cells (35.75%), Gamma delta T cells (17.11%), Neutrophils (15.91%), Plasma cells (14.60%), and Dendritic cells (10.38%), indicates a highly engaged immune system fighting a pathogen or significant inflammation, consistent with the dataset's origin from COVID-19 patients.
 
-# Discussion and Interpretation:
+## How to Run the Notebook
 
-*   Biological Roles : The notebook provides concise biological roles for Dendritic cells, Plasma cells, and T cells in the context of immunity.
-*   Bone Marrow Identity : A detailed justification is provided for why the sample is unlikely to be a typical healthy bone marrow, highlighting the absence of hematopoietic stem cells, myeloid, and erythroid precursors, and the dominance of immune cell populations.
-*   Patient Status : An assessment is made that the patient is likely infected or in an inflammatory state, drawing conclusions from the unexpectedly high frequencies of activated immune cells compared to a healthy state.
+1.  Open in Google Colab.
+2.  Run all installation commands (`!pip install ...`) first.
+3.  Execute all cells sequentially using 'Runtime' -> 'Run all'.
+4.  Review outputs for data processing and analysis steps.
 
-```
+### Insights or Next Steps
+
+*   The workflow can be applied to other scRNA-seq datasets from infectious/inflammatory conditions.
+*   Further in-depth analysis of functional states and interactions of identified immune subsets (T cells, Gamma delta T cells, Plasma cells) could provide crucial insights into immune mechanisms during infection/inflammation.
